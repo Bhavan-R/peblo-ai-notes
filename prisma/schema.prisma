@@ -11,12 +11,21 @@ datasource db {
 }
 
 model Note {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  title     String
-  content   String?
-  userId    String
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  title           String
+  content         String?
+  userId          String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  shareId         String?
+  isPublic        Boolean @default(false)
+
+  summary         String?
+  actionItems     String?
+  suggestedTitle  String?
+
+  archived        Boolean @default(false)
 
   @@map("notes")
 }
